@@ -124,14 +124,11 @@ def default(session, django_version="3.2"):
 
 
 @nox.session(python=UNIT_TEST_PYTHON_VERSIONS)
-def unit(session):
+@nox.parametrize("django_version", ["3.2", "4.2", "5.2"])
+def unit(session, django_version):
     """Run the unit test suite."""
-    print("Unit tests with django 3.2")
-    default(session)
-    print("Unit tests with django 4.2")
-    default(session, django_version="4.2")
-    print("Unit tests with django 5.2")
-    default(session, django_version="5.2")
+    print("Unit tests with django - " + django_version)
+    default(session, django_version)
 
 
 @nox.session(python=MOCKSERVER_TEST_PYTHON_VERSION)
@@ -209,13 +206,10 @@ def system_test(session, django_version="3.2"):
 
 
 @nox.session(python=SYSTEM_TEST_PYTHON_VERSIONS)
-def system(session):
-    print("System tests with django 3.2")
-    system_test(session)
-    print("System tests with django 4.2")
-    system_test(session, django_version="4.2")
-    print("System tests with django 5.2")
-    system_test(session, django_version="5.2")
+@nox.parametrize("django_version", ["3.2", "4.2", "5.2"])
+def system(session, django_version):
+    print("System tests with django - " + django_version)
+    system_test(session, django_version)
 
 
 @nox.session(python=DEFAULT_PYTHON_VERSION)
