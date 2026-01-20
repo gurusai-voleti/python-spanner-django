@@ -9,7 +9,7 @@ import uuid
 from django.db import NotSupportedError
 from django.db.backends.base.schema import BaseDatabaseSchemaEditor
 from django_spanner._opentelemetry_tracing import trace_call
-from django_spanner import USE_EMULATOR, USING_DJANGO_3
+from django_spanner import USE_EMULATOR, USING_DJANGO_3, USING_DJANGO_5
 
 
 class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
