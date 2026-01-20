@@ -6,6 +6,7 @@
 
 from django.db.models import F
 from django.test import TransactionTestCase
+import unittest
 
 from django_spanner import USING_DJANGO_5
 from tests.system.django_spanner.utils import (
@@ -21,11 +22,10 @@ if USING_DJANGO_5:
     from .models import Author
 
 
+@unittest.skipIf(not USING_DJANGO_5, "Django 5.2+ required for JSONArray")
 class TestFuncJSONArray(TransactionTestCase):
     @classmethod
     def setUpClass(cls):
-        if not USING_DJANGO_5:
-            return
         setup_instance()
         setup_database()
         from django.db import connection
@@ -35,8 +35,6 @@ class TestFuncJSONArray(TransactionTestCase):
 
     @classmethod
     def tearDownClass(cls):
-        if not USING_DJANGO_5:
-            return
         from django.db import connection
 
         with connection.schema_editor() as editor:
@@ -45,8 +43,7 @@ class TestFuncJSONArray(TransactionTestCase):
         teardown_instance()
 
     def setUp(self):
-        if not USING_DJANGO_5:
-            self.skipTest("Django 5.2+ required for JSONArray")
+        pass
 
     def test_json_array_annotation(self):
         """

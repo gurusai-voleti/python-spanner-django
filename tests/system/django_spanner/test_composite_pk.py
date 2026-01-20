@@ -4,6 +4,7 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
+import unittest
 from django.test import TransactionTestCase
 
 from django_spanner import USING_DJANGO_5
@@ -18,11 +19,10 @@ if USING_DJANGO_5:
     from .models import CompositeModel
 
 
+@unittest.skipIf(not USING_DJANGO_5, "Django 5.2+ required for CompositePrimaryKey")
 class TestCompositePK(TransactionTestCase):
     @classmethod
     def setUpClass(cls):
-        if not USING_DJANGO_5:
-            return
         setup_instance()
         setup_database()
         from django.db import connection
@@ -32,8 +32,6 @@ class TestCompositePK(TransactionTestCase):
 
     @classmethod
     def tearDownClass(cls):
-        if not USING_DJANGO_5:
-            return
         from django.db import connection
 
         with connection.schema_editor() as editor:
@@ -42,8 +40,7 @@ class TestCompositePK(TransactionTestCase):
         teardown_instance()
 
     def setUp(self):
-        if not USING_DJANGO_5:
-            self.skipTest("Django 5.2+ required for CompositePrimaryKey")
+        pass
 
     def test_composite_pk_create_and_retrieve(self):
         """

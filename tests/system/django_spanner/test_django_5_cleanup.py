@@ -6,6 +6,7 @@
 
 from django.db import connection
 from django.test import TransactionTestCase
+import unittest
 
 from django_spanner import USING_DJANGO_5
 
@@ -19,11 +20,10 @@ from tests.system.django_spanner.utils import (
 from .models import CleanupModel
 
 
+@unittest.skipIf(not USING_DJANGO_5, "Django 5.2+ required")
 class TestDjango5Cleanup(TransactionTestCase):
     @classmethod
     def setUpClass(cls):
-        if not USING_DJANGO_5:
-            return
         setup_instance()
         setup_database()
         with connection.schema_editor() as editor:
@@ -31,16 +31,13 @@ class TestDjango5Cleanup(TransactionTestCase):
 
     @classmethod
     def tearDownClass(cls):
-        if not USING_DJANGO_5:
-            return
         with connection.schema_editor() as editor:
             editor.delete_model(CleanupModel)
         teardown_database()
         teardown_instance()
 
     def setUp(self):
-        if not USING_DJANGO_5:
-            self.skipTest("Django 5.2+ required")
+        pass
 
     def test_is_pk_set_behavior(self):
         """
