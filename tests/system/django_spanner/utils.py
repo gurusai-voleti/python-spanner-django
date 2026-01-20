@@ -19,6 +19,7 @@ from django_spanner.creation import DatabaseCreation
 
 CREATE_INSTANCE = (
     os.getenv("GOOGLE_CLOUD_TESTS_CREATE_SPANNER_INSTANCE") is not None
+    or USE_EMULATOR
 )
 
 SPANNER_OPERATION_TIMEOUT_IN_SECONDS = int(
