@@ -46,3 +46,18 @@ if USING_DJANGO_3:
 class CleanupModel(models.Model):
     name = models.CharField(max_length=10)
 
+
+from django_spanner import USING_DJANGO_5
+
+if USING_DJANGO_5:
+    class Inventory(models.Model):
+        price = models.IntegerField()
+        quantity = models.IntegerField()
+        total_value = models.GeneratedField(
+            expression=models.F("price") * models.F("quantity"),
+            output_field=models.IntegerField(),
+            db_persist=True,
+        )
+        status = models.CharField(max_length=10, db_default="active")
+
+

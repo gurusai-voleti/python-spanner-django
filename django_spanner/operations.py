@@ -109,6 +109,9 @@ class DatabaseOperations(BaseDatabaseOperations):
         values_sql = ", ".join("(%s)" % sql for sql in placeholder_rows_sql)
         return "VALUES " + values_sql
 
+    def generated_column_sql(self, column_sql):
+        return "AS (%s) STORED" % column_sql
+
     def sql_flush(
         self, style, tables, reset_sequences=False, allow_cascade=False
     ):
