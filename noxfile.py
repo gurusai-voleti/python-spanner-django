@@ -48,7 +48,8 @@ UNIT_TEST_PYTHON_VERSIONS = [
 ]
 
 CURRENT_DIRECTORY = pathlib.Path(__file__).parent.absolute()
-
+VERBOSE = False
+MODE = "--verbose" if VERBOSE else "--quiet"
 
 @nox.session(python=DEFAULT_PYTHON_VERSION)
 def lint(session):
@@ -132,11 +133,12 @@ def unit(session, django_version):
 
 
 @nox.session(python=MOCKSERVER_TEST_PYTHON_VERSION)
-def mockserver(session):
+@nox.parametrize("django_version", ["4.2", "5.2"])
+def mockserver(session, django_version):
     # Install all test dependencies, then install this package in-place.
     session.install(
         "setuptools",
-        "django~=4.2",
+        "django~={}".format(django_version),
         "mock",
         "mock-import",
         "pytest",
@@ -151,7 +153,7 @@ def mockserver(session):
     session.install("-e", ".")
     session.run(
         "py.test",
-        "--quiet",
+        MODE,
         os.path.join("tests", "mockserver_tests"),
         *session.posargs,
     )
@@ -198,10 +200,10 @@ def system_test(session, django_version="3.2"):
     session.install("-e", ".[tracing]", "-c", constraints_path)
     # Run py.test against the system tests.
     if system_test_exists:
-        session.run("py.test", "--quiet", system_test_path, *session.posargs)
+        session.run("py.test", MODE, system_test_path, *session.posargs)
     if system_test_folder_exists:
         session.run(
-            "py.test", "--quiet", system_test_folder_path, *session.posargs
+            "py.test", MODE, system_test_folder_path, *session.posargs
         )
 
 
