@@ -15,7 +15,9 @@ import shutil
 
 import nox
 
-BLACK_VERSION = "black==22.3.0"
+BLACK_VERSION = "black[jupyter]>=23.7.0,<25.11.0"
+FLAKE8_VERSION = "flake8>=6.1.0,<7.3.0"
+ISORT_VERSION = "isort>=5.11.0,<7.0.0"
 BLACK_PATHS = [
     "docs",
     "django_spanner",
@@ -26,8 +28,24 @@ BLACK_PATHS = [
 
 MOCKSERVER_TEST_PYTHON_VERSION = "3.12"
 DEFAULT_PYTHON_VERSION = "3.8"
-SYSTEM_TEST_PYTHON_VERSIONS = ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
-UNIT_TEST_PYTHON_VERSIONS = ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+SYSTEM_TEST_PYTHON_VERSIONS = [
+    "3.8",
+    "3.9",
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14",
+]
+UNIT_TEST_PYTHON_VERSIONS = [
+    "3.8",
+    "3.9",
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14",
+]
 
 CURRENT_DIRECTORY = pathlib.Path(__file__).parent.absolute()
 
@@ -39,7 +57,7 @@ def lint(session):
     Returns a failure if the linters find linting errors or sufficiently
     serious code quality issues.
     """
-    session.install("flake8", BLACK_VERSION)
+    session.install(FLAKE8_VERSION, BLACK_VERSION)
     session.run("black", "--check", *BLACK_PATHS)
     session.run("flake8", "django_spanner", "tests")
 
@@ -54,7 +72,12 @@ def blacken(session):
     That run uses an image that doesn't have 3.6 installed. Before updating this
     check the state of the `gcp_ubuntu_config` we use for that Kokoro run.
     """
-    session.install(BLACK_VERSION)
+    session.install(BLACK_VERSION, ISORT_VERSION)
+    session.run(
+        "isort",
+        "--fss",
+        *BLACK_PATHS,
+    )
     session.run("black", *BLACK_PATHS)
 
 
