@@ -6,7 +6,8 @@
 
 from base64 import b64encode
 from datetime import timedelta
-from decimal import Decimal
+import uuid
+
 from django.conf import settings
 from django.core.management.color import no_style
 from django.db.utils import DatabaseError
@@ -14,7 +15,6 @@ from google.cloud.spanner_dbapi.types import DateStr
 
 from django_spanner import USING_DJANGO_3
 from tests.unit.django_spanner.simple_test import SpannerSimpleTestClass
-import uuid
 
 
 class TestOperations(SpannerSimpleTestClass):
@@ -59,8 +59,6 @@ class TestOperations(SpannerSimpleTestClass):
         self.assertIsNone(
             self.db_operations.adapt_datefield_value(value=None),
         )
-
-
 
     def test_convert_binaryfield_value(self):
         self.assertEqual(

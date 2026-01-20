@@ -8,7 +8,13 @@ import os
 
 from django.db.backends.base.features import BaseDatabaseFeatures
 from django.db.utils import InterfaceError
-from django_spanner import USE_EMULATOR, USING_DJANGO_3, USING_DJANGO_4, USING_DJANGO_5
+
+from django_spanner import (
+    USE_EMULATOR,
+    USING_DJANGO_3,
+    USING_DJANGO_4,
+    USING_DJANGO_5,
+)
 
 
 class DatabaseFeatures(BaseDatabaseFeatures):

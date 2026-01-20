@@ -5,21 +5,23 @@
 # https://developers.google.com/open-source/licenses/bsd
 
 
-from .models import Author
+from unittest import mock
+
 from django.db import NotSupportedError, connection, connections
 from django.db.models import Index
 from django.db.models.fields import AutoField, IntegerField
+
 from django_spanner import gen_rand_int64
 from django_spanner.schema import DatabaseSchemaEditor
 from tests._helpers import HAS_OPENTELEMETRY_INSTALLED
 from tests.unit.django_spanner.simple_test import SpannerSimpleTestClass
-from unittest import mock
 from tests.unit.django_spanner.test__opentelemetry_tracing import (
-    PROJECT,
-    INSTANCE_ID,
     DATABASE_ID,
+    INSTANCE_ID,
+    PROJECT,
 )
 
+from .models import Author
 
 BASE_ATTRIBUTES = {
     "db.type": "spanner",

@@ -5,6 +5,7 @@
 # https://developers.google.com/open-source/licenses/bsd
 
 from unittest import mock
+
 from tests.unit.django_spanner.simple_test import SpannerSimpleTestClass
 
 

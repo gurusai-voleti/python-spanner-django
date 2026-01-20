@@ -4,16 +4,19 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-from .models import Author, Number
-from django.test import TransactionTestCase
-from django.db import connection
 from decimal import Decimal
+
+from django.db import connection
+from django.test import TransactionTestCase
+
 from tests.system.django_spanner.utils import (
-    setup_instance,
-    teardown_instance,
     setup_database,
+    setup_instance,
     teardown_database,
+    teardown_instance,
 )
+
+from .models import Author, Number
 
 
 class TestDecimal(TransactionTestCase):

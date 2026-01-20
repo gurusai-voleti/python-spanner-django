@@ -4,14 +4,15 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-from django.test import TransactionTestCase
 from django.db import connection
+from django.test import TransactionTestCase
+
 from django_spanner import USING_DJANGO_5
 from tests.system.django_spanner.utils import (
-    setup_instance,
-    teardown_instance,
     setup_database,
+    setup_instance,
     teardown_database,
+    teardown_instance,
 )
 
 if USING_DJANGO_5:
@@ -47,14 +48,14 @@ class TestGeneratedFields(TransactionTestCase):
         """
         # Create without setting status (should use db_default='active')
         item = Inventory.objects.create(price=10, quantity=5)
-        
+
         # Verify GeneratedField matches expectation (price * quantity)
         # We need to refresh from DB to see the generated value if DB generated it
         # Actually Django might compute it on save if not db_persist?
         # db_persist=True means DB computes it.
         item.refresh_from_db()
         self.assertEqual(item.total_value, 50)
-        
+
         # Verify db_default
         self.assertEqual(item.status, "active")
 

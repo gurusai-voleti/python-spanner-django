@@ -8,7 +8,8 @@
 Different models used by system tests in django-spanner code.
 """
 from django.db import models
-from django_spanner import USING_DJANGO_3
+
+from django_spanner import USING_DJANGO_3, USING_DJANGO_5
 
 
 class Author(models.Model):
@@ -47,9 +48,8 @@ class CleanupModel(models.Model):
     name = models.CharField(max_length=10)
 
 
-from django_spanner import USING_DJANGO_5
-
 if USING_DJANGO_5:
+
     class Inventory(models.Model):
         price = models.IntegerField()
         quantity = models.IntegerField()
@@ -64,11 +64,11 @@ if USING_DJANGO_5:
         first_name = models.CharField(max_length=50)
         last_name = models.CharField(max_length=50)
         email = models.CharField(max_length=100)
-        
+
         class Meta:
             constraints = [
                 models.UniqueConstraint(
-                     fields=["first_name", "last_name"], name="unique_name"
+                    fields=["first_name", "last_name"], name="unique_name"
                 ),
             ]
             # Django 5.2 CompositePrimaryKey syntax
@@ -79,7 +79,5 @@ if USING_DJANGO_5:
             # Actually standard Django 5.2 proposal for Composite PK might be:
             # pk = models.CompositePrimaryKey('first_name', 'last_name')
             # I will use that.
+
         pk = models.CompositePrimaryKey("first_name", "last_name")
-
-
-

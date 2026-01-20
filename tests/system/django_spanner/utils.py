@@ -11,11 +11,11 @@ from django.core.management import call_command
 from django.db import connection
 from google.api_core import exceptions
 from google.cloud.spanner_v1 import Client
-from google.cloud.spanner_v1.instance import Instance, Backup
+from google.cloud.spanner_v1.instance import Backup, Instance
 from test_utils.retry import RetryErrors
 
-from django_spanner.creation import DatabaseCreation
 from django_spanner import USE_EMULATOR
+from django_spanner.creation import DatabaseCreation
 
 CREATE_INSTANCE = (
     os.getenv("GOOGLE_CLOUD_TESTS_CREATE_SPANNER_INSTANCE") is not None

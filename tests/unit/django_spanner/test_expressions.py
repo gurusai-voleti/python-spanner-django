@@ -4,9 +4,11 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-from django_spanner.compiler import SQLCompiler
 from django.db.models import F
+
+from django_spanner.compiler import SQLCompiler
 from tests.unit.django_spanner.simple_test import SpannerSimpleTestClass
+
 from .models import Report
 
 

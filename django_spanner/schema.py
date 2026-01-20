@@ -8,8 +8,9 @@ import uuid
 
 from django.db import NotSupportedError
 from django.db.backends.base.schema import BaseDatabaseSchemaEditor
-from django_spanner._opentelemetry_tracing import trace_call
+
 from django_spanner import USE_EMULATOR, USING_DJANGO_3, USING_DJANGO_5
+from django_spanner._opentelemetry_tracing import trace_call
 
 
 class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
@@ -147,7 +148,8 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
 
             if isinstance(model._meta.pk, CompositePrimaryKey):
                 primary_key = ", ".join(
-                    self.quote_name(column) for column in model._meta.pk.columns
+                    self.quote_name(column)
+                    for column in model._meta.pk.columns
                 )
 
         sql = self.sql_create_table % {
@@ -595,18 +597,19 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
         # but checking for not None handles standard cases where a default is provided.
         # Django's NOT_PROVIDED is a sentinel object, so we check if it's set to something else.
         if db_default is not None:
-             # We assume if it's not None, it might be a valid default.
-             # However, we must be careful if db_default is NOT_PROVIDED which is an object.
-             # In Django 5, if we don't import NOT_PROVIDED, we can't check identity.
-             # But NOT_PROVIDED usually has a specific repr or we can check type.
-             # Safest way without importing is to check if use_default is intended.
-             # But simpler: let's try to import it inside the method or at top.
-             pass
-        
+            # We assume if it's not None, it might be a valid default.
+            # However, we must be careful if db_default is NOT_PROVIDED which is an object.
+            # In Django 5, if we don't import NOT_PROVIDED, we can't check identity.
+            # But NOT_PROVIDED usually has a specific repr or we can check type.
+            # Safest way without importing is to check if use_default is intended.
+            # But simpler: let's try to import it inside the method or at top.
+            pass
+
         # To strictly follow instructions: "return False if the field has a db_default attribute set"
         # If I use inspect/getattr, I need to know if it was explicitly set.
         # Let's import NOT_PROVIDED at the top of file or here.
         from django.db.models.fields import NOT_PROVIDED
+
         if db_default is not None and db_default is not NOT_PROVIDED:
-             return False
+            return False
         return True

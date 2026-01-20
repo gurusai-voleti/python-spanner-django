@@ -4,23 +4,24 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-import os
-import re
 from base64 import b64decode
 from datetime import datetime, time
+import os
+import re
 from uuid import UUID
 
 from django.conf import settings
 from django.db.backends.base.operations import BaseDatabaseOperations
 from django.db.utils import DatabaseError
 from django.utils import timezone
-from django_spanner import USING_DJANGO_3
 from django.utils.duration import duration_microseconds
 from google.cloud.spanner_dbapi.parse_utils import (
     DateStr,
     TimestampStr,
     escape_name,
 )
+
+from django_spanner import USING_DJANGO_3
 
 
 class DatabaseOperations(BaseDatabaseOperations):
@@ -188,8 +189,6 @@ class DatabaseOperations(BaseDatabaseOperations):
                     "timezone-aware datetimes when USE_TZ is False."
                 )
         return TimestampStr(value.isoformat(timespec="microseconds") + "Z")
-
-
 
     def adapt_timefield_value(self, value):
         """

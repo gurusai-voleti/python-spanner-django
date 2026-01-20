@@ -8,12 +8,12 @@ import random
 import time
 import unittest
 
-import pandas as pd
-import pytest
 from django.db import connection
 from google.api_core.exceptions import Aborted
 from google.cloud import spanner_dbapi
 from google.cloud.spanner_v1 import Client, KeySet
+import pandas as pd
+import pytest
 
 from tests.performance.django_spanner.models import Author
 from tests.settings import DATABASE_NAME, INSTANCE_ID

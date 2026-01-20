@@ -4,24 +4,26 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-from tests.unit.django_spanner.simple_test import SpannerSimpleTestClass
-from django_spanner.compiler import SQLCompiler
-from django_spanner import USING_DJANGO_3
 from django.db.models import CharField, FloatField, Value
 from django.db.models.functions import (
     Cast,
     Concat,
     Cot,
     Degrees,
+    Left,
     Log,
     Ord,
     Pi,
     Radians,
+    Right,
     StrIndex,
     Substr,
-    Left,
-    Right,
 )
+
+from django_spanner import USING_DJANGO_3
+from django_spanner.compiler import SQLCompiler
+from tests.unit.django_spanner.simple_test import SpannerSimpleTestClass
+
 from .models import Author
 
 

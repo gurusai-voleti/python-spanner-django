@@ -15,28 +15,24 @@
 import os
 import unittest
 
-from django.db import connection, connections
-from google.cloud.spanner_dbapi.parsed_statement import AutocommitDmlMode
-import google.cloud.spanner_v1.types.type as spanner_type
-import google.cloud.spanner_v1.types.result_set as result_set
+from django.db import connections
 from google.api_core.client_options import ClientOptions
 from google.auth.credentials import AnonymousCredentials
-from google.cloud.spanner_v1 import (
-    Client,
-    ResultSet,
-    PingingPool,
-    TypeCode,
-)
+from google.cloud.spanner_dbapi.parsed_statement import AutocommitDmlMode
+from google.cloud.spanner_v1 import Client, PingingPool, ResultSet, TypeCode
 from google.cloud.spanner_v1.database import Database
 from google.cloud.spanner_v1.instance import Instance
+import google.cloud.spanner_v1.types.result_set as result_set
+import google.cloud.spanner_v1.types.type as spanner_type
 import grpc
+
+from tests.mockserver_tests.mock_database_admin import DatabaseAdminServicer
 
 # TODO: Replace this with the mock server in the Spanner client lib
 from tests.mockserver_tests.mock_spanner import (
     SpannerServicer,
     start_mock_server,
 )
-from tests.mockserver_tests.mock_database_admin import DatabaseAdminServicer
 from tests.settings import DATABASES
 
 

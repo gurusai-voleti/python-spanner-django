@@ -6,10 +6,10 @@
 
 import os
 
-from google.cloud import spanner
-
 from django.db.backends.base.base import BaseDatabaseWrapper
-from google.cloud import spanner_dbapi
+from google.cloud import spanner, spanner_dbapi
+
+from django_spanner import USING_DJANGO_3
 
 from .client import DatabaseClient
 from .creation import DatabaseCreation
@@ -17,7 +17,6 @@ from .features import DatabaseFeatures
 from .introspection import DatabaseIntrospection
 from .operations import DatabaseOperations
 from .schema import DatabaseSchemaEditor
-from django_spanner import USING_DJANGO_3
 
 
 class DatabaseWrapper(BaseDatabaseWrapper):

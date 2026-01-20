@@ -4,20 +4,23 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-from .models import Event
-from django.test import TransactionTestCase
 import datetime
 import unittest
+
+from django.db import connection
+from django.test import TransactionTestCase
 from django.utils import timezone
 from google.api_core.exceptions import OutOfRange
-from django.db import connection
+
 from django_spanner import USE_EMULATOR
 from tests.system.django_spanner.utils import (
-    setup_instance,
-    teardown_instance,
     setup_database,
+    setup_instance,
     teardown_database,
+    teardown_instance,
 )
+
+from .models import Event
 
 
 @unittest.skipIf(

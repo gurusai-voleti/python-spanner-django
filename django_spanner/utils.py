@@ -5,8 +5,8 @@
 # https://developers.google.com/open-source/licenses/bsd
 
 import django
-import sqlparse
 from django.core.exceptions import ImproperlyConfigured
+import sqlparse
 
 
 def check_django_compatability(supported_django_versions):

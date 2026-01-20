@@ -4,15 +4,17 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-from .models import CleanupModel
-from django.test import TransactionTestCase
 from django.db import connection
+from django.test import TransactionTestCase
+
 from tests.system.django_spanner.utils import (
-    setup_instance,
-    teardown_instance,
     setup_database,
+    setup_instance,
     teardown_database,
+    teardown_instance,
 )
+
+from .models import CleanupModel
 
 
 class TestDjango5Cleanup(TransactionTestCase):
@@ -37,14 +39,14 @@ class TestDjango5Cleanup(TransactionTestCase):
         """
         # Instantiate without saving
         obj = CleanupModel(name="test")
-        
+
         # Verify PK is set (client-side generation)
         # We access _is_pk_set() if it exists, or check pk is not None
         # The requirement specifically asked for `_is_pk_set()`
         if hasattr(obj, "_is_pk_set"):
             self.assertTrue(obj._is_pk_set())
         else:
-            # Fallback if method got renamed/removed in future Django versions, 
+            # Fallback if method got renamed/removed in future Django versions,
             # but strictly following prompt:
             # "asserts that _is_pk_set() returns True"
             # We assume it exists or we might fail if Django 5.2 removed it?
