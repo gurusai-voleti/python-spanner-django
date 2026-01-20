@@ -41,3 +41,8 @@ if USING_DJANGO_3:
 
     class Detail(models.Model):
         value = models.JSONField()
+
+
+class CleanupModel(models.Model):
+    name = models.CharField(max_length=10)
+

@@ -186,28 +186,7 @@ class DatabaseOperations(BaseDatabaseOperations):
                 )
         return TimestampStr(value.isoformat(timespec="microseconds") + "Z")
 
-    def adapt_decimalfield_value(
-        self, value, max_digits=None, decimal_places=None
-    ):
-        """
-        Convert value from decimal.Decimal to spanner compatible value.
-        Since spanner supports Numeric storage of decimal and python spanner
-        takes care of the conversion so this is a no-op method call.
 
-        :type value: :class:`decimal.Decimal`
-        :param value: A decimal field value.
-
-        :type max_digits: int
-        :param max_digits: (Optional) A maximum number of digits.
-
-        :type decimal_places: int
-        :param decimal_places: (Optional) The number of decimal places to store
-                               with the number.
-
-        :rtype: decimal.Decimal
-        :returns: decimal value.
-        """
-        return value
 
     def adapt_timefield_value(self, value):
         """

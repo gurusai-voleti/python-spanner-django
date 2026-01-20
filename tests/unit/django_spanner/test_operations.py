@@ -60,16 +60,7 @@ class TestOperations(SpannerSimpleTestClass):
             self.db_operations.adapt_datefield_value(value=None),
         )
 
-    def test_adapt_decimalfield_value(self):
-        self.assertIsInstance(
-            self.db_operations.adapt_decimalfield_value(value=Decimal("1")),
-            Decimal,
-        )
 
-    def test_adapt_decimalfield_value_none(self):
-        self.assertIsNone(
-            self.db_operations.adapt_decimalfield_value(value=None),
-        )
 
     def test_convert_binaryfield_value(self):
         self.assertEqual(
