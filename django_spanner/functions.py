@@ -381,8 +381,40 @@ def substr(self, compiler, connection, **extra_context):
     )
 
 
+def json_array(self, compiler, connection, **extra_context):
+    """
+    A method to extend Django JSONArray class. Returns a SQL query of a
+    JSON array.
+
+    :type self: :class:`~django.db.models.functions.JSONArray`
+    :param self: the instance of the class that owns this method.
+
+    :type compiler: :class:`~django_spanner.compiler.SQLCompilerst`
+    :param compiler: The query compiler responsible for generating the query.
+                     Must have a compile method, returning a (sql, [params])
+                     tuple. Calling compiler(value) will return a quoted
+                     `value`.
+
+    :type connection: :class:`~google.cloud.spanner_dbapi.connection.Connection`
+    :param connection: The Spanner database connection used for the current
+                       query.
+
+    :rtype: tuple(str, list)
+    :returns: A tuple where `str` is a string containing ordered SQL parameters
+              to be replaced with the elements of the `list`.
+    """
+    return self.as_sql(
+        compiler,
+        connection,
+        template="TO_JSON([%(expressions)s])",
+        **extra_context
+    )
+
+
 def register_functions():
     """Register the above methods with the corersponding Django classes."""
+    import django
+
     Cast.as_spanner = cast
     Chr.as_spanner = chr_
     ConcatPair.as_spanner = concatpair
@@ -396,3 +428,8 @@ def register_functions():
     Right.as_spanner = left_and_right
     StrIndex.as_spanner = strindex
     Substr.as_spanner = substr
+
+    if django.VERSION[:2] >= (5, 2):
+        from django.db.models.functions import JSONArray
+
+        JSONArray.as_spanner = json_array
