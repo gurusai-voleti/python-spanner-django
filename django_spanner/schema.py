@@ -141,6 +141,15 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
             for constraint in model._meta.constraints
         ]
         # Make the table
+        primary_key = self.quote_name(model._meta.pk.column)
+        if USING_DJANGO_5:
+            from django.db.models import CompositePrimaryKey
+
+            if isinstance(model._meta.pk, CompositePrimaryKey):
+                primary_key = ", ".join(
+                    self.quote_name(column) for column in model._meta.pk.columns
+                )
+
         sql = self.sql_create_table % {
             "table": self.quote_name(model._meta.db_table),
             "definition": ", ".join(
@@ -148,7 +157,7 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
                 for constraint in (*column_sqls, *constraints)
                 if constraint
             ),
-            "primary_key": self.quote_name(model._meta.pk.column),
+            "primary_key": primary_key,
         }
         if model._meta.db_tablespace:
             tablespace_sql = self.connection.ops.tablespace_sql(

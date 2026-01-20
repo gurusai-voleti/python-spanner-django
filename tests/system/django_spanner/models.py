@@ -60,4 +60,26 @@ if USING_DJANGO_5:
         )
         status = models.CharField(max_length=10, db_default="active")
 
+    class CompositeModel(models.Model):
+        first_name = models.CharField(max_length=50)
+        last_name = models.CharField(max_length=50)
+        email = models.CharField(max_length=100)
+        
+        class Meta:
+            constraints = [
+                models.UniqueConstraint(
+                     fields=["first_name", "last_name"], name="unique_name"
+                ),
+            ]
+            # Django 5.2 CompositePrimaryKey syntax
+            # It replaces 'primary_key=True' on fields?
+            # Or is it a field type?
+            # Instruction says: pk = models.CompositePrimaryKey('col1', 'col2')
+            # But wait, usually it is defined in Meta or as a field assignment to 'id' or 'pk'?
+            # Actually standard Django 5.2 proposal for Composite PK might be:
+            # pk = models.CompositePrimaryKey('first_name', 'last_name')
+            # I will use that.
+        pk = models.CompositePrimaryKey("first_name", "last_name")
+
+
 

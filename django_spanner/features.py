@@ -55,6 +55,7 @@ class DatabaseFeatures(BaseDatabaseFeatures):
     # Spanner does not support expression indexes
     # example: CREATE INDEX index_name ON table (LOWER(column_name))
     supports_expression_indexes = False
+    supports_composite_primary_keys = True
     supports_stored_generated_columns = True
     supports_virtual_generated_columns = False
 
