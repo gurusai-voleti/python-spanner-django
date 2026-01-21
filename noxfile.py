@@ -26,11 +26,9 @@ BLACK_PATHS = [
     "setup.py",
 ]
 
-MOCKSERVER_TEST_PYTHON_VERSION = "3.12"
-DEFAULT_PYTHON_VERSION = "3.8"
+MOCKSERVER_TEST_PYTHON_VERSION = "3.10"
+DEFAULT_PYTHON_VERSION = "3.10"
 SYSTEM_TEST_PYTHON_VERSIONS = [
-    "3.8",
-    "3.9",
     "3.10",
     "3.11",
     "3.12",
@@ -38,8 +36,6 @@ SYSTEM_TEST_PYTHON_VERSIONS = [
     "3.14",
 ]
 UNIT_TEST_PYTHON_VERSIONS = [
-    "3.8",
-    "3.9",
     "3.10",
     "3.11",
     "3.12",
@@ -91,13 +87,14 @@ def lint_setup_py(session):
     )
 
 
-def default(session, django_version="3.2"):
+def default(session, django_version="5.2"):
     # Install all test dependencies, then install this package in-place.
     session.install(
         "setuptools",
         "django~={}".format(django_version),
         "mock",
         "mock-import",
+        "keyrings.google-artifactregistry-auth",
         "pytest",
         "pytest-cov",
         "coverage",
@@ -121,11 +118,12 @@ def default(session, django_version="3.2"):
         "--cov-fail-under=75",
         os.path.join("tests", "unit"),
         *session.posargs,
+        env={"GOOGLE_CLOUD_PROJECT": os.environ.get("GOOGLE_CLOUD_PROJECT", "span-cloud-testing")},
     )
 
 
 @nox.session(python=UNIT_TEST_PYTHON_VERSIONS)
-@nox.parametrize("django_version", ["3.2", "4.2", "5.2"])
+@nox.parametrize("django_version", ["5.2"])
 def unit(session, django_version):
     """Run the unit test suite."""
     print("Unit tests with django - " + django_version)
@@ -133,7 +131,7 @@ def unit(session, django_version):
 
 
 @nox.session(python=MOCKSERVER_TEST_PYTHON_VERSION)
-@nox.parametrize("django_version", ["4.2", "5.2"])
+@nox.parametrize("django_version", ["5.2"])
 def mockserver(session, django_version):
     # Install all test dependencies, then install this package in-place.
     session.install(
@@ -159,7 +157,7 @@ def mockserver(session, django_version):
     )
 
 
-def system_test(session, django_version="3.2"):
+def system_test(session, django_version="5.2"):
     """Run the system test suite."""
     constraints_path = str(
         CURRENT_DIRECTORY / "testing" / f"constraints-{session.python}.txt"
@@ -192,6 +190,7 @@ def system_test(session, django_version="3.2"):
     session.install(
         "django~={}".format(django_version),
         "mock",
+        "keyrings.google-artifactregistry-auth",
         "pytest",
         "google-cloud-testutils",
         "-c",
@@ -208,7 +207,7 @@ def system_test(session, django_version="3.2"):
 
 
 @nox.session(python=SYSTEM_TEST_PYTHON_VERSIONS)
-@nox.parametrize("django_version", ["3.2", "4.2", "5.2"])
+@nox.parametrize("django_version", ["5.2"])
 def system(session, django_version):
     print("System tests with django - " + django_version)
     system_test(session, django_version)
@@ -245,7 +244,7 @@ def docs(session):
         "sphinx==4.5.0",
         "alabaster",
         "recommonmark",
-        "django==3.2",
+        "django==5.2",
     )
 
     shutil.rmtree(os.path.join("docs", "_build"), ignore_errors=True)
@@ -282,7 +281,7 @@ def docfx(session):
         "gcp-sphinx-docfx-yaml",
         "alabaster",
         "recommonmark",
-        "django==3.2",
+        "django==5.2",
     )
 
     shutil.rmtree(os.path.join("docs", "_build"), ignore_errors=True)
