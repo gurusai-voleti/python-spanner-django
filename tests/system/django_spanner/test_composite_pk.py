@@ -5,6 +5,7 @@
 # https://developers.google.com/open-source/licenses/bsd
 
 import unittest
+
 from django.test import TransactionTestCase
 
 from django_spanner import USING_DJANGO_5
@@ -19,7 +20,9 @@ if USING_DJANGO_5:
     from .models import CompositeModel
 
 
-@unittest.skipIf(not USING_DJANGO_5, "Django 5.2+ required for CompositePrimaryKey")
+@unittest.skipIf(
+    not USING_DJANGO_5, "Django 5.2+ required for CompositePrimaryKey"
+)
 class TestCompositePK(TransactionTestCase):
     @classmethod
     def setUpClass(cls):

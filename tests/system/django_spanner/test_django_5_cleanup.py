@@ -4,12 +4,12 @@
 # license that can be found in the LICENSE file or at
 # https://developers.google.com/open-source/licenses/bsd
 
-from django.db import connection
-from django.test import TransactionTestCase
 import unittest
 
-from django_spanner import USING_DJANGO_5
+from django.db import connection
+from django.test import TransactionTestCase
 
+from django_spanner import USING_DJANGO_5
 from tests.system.django_spanner.utils import (
     setup_database,
     setup_instance,

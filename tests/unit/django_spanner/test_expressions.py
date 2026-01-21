@@ -5,8 +5,8 @@
 # https://developers.google.com/open-source/licenses/bsd
 
 from django.db.models import F
-from django_spanner import USING_DJANGO_5
 
+from django_spanner import USING_DJANGO_5
 from django_spanner.compiler import SQLCompiler
 from tests.unit.django_spanner.simple_test import SpannerSimpleTestClass
 
